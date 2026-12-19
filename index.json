@@ -979,6 +979,55 @@
       ],
       "source": "https://github.com/felladrin/minimax-m31-gufo-extension"
     },
+    "mistral5": {
+      "base_model": "Mistral 5 Nano Preview",
+      "description": "Mistral 5 Nano Preview (NemoChonk Nano 95B-A7B) on Strix Halo: text generation with reasoning, tool calls, structured output, image input and MTP drafting from Mistral's MXFP4/FP8 checkpoint",
+      "drafting": [
+        "mtp"
+      ],
+      "homepage": "https://github.com/gufo-extensions/mistral5",
+      "image_input": true,
+      "license": "MIT",
+      "maintainers": [
+        "@mduka"
+      ],
+      "quantization": [
+        "MXFP4/FP8"
+      ],
+      "releases": [
+        {
+          "api_version": ">= 0.3.76",
+          "digest": "sha256:6a2663e6876dc998e4d60946dcdd64753d08a47997dcc2b8e79a3ed2404789cc",
+          "notes": "Loads the checkpoint's BF16 matrices (GDP and latent projections, the indexer's key projection, the output head) as MXINT8 copies by default: decoding is 35 % faster (30.9 tokens per second at depth 0 on Strix Halo, 37 to 44 with MTP drafting) and takes 2.6 GiB less memory; against the BF16 weights the perplexity of four test texts rises from 2.267 to 2.270. --bf16-weights keeps the BF16 matrices. Faster prefill: 2,048 new tokens behind 31,522 cached ones take 1.49 instead of 2.39 s. Not yet: batched decoding of several sessions, GGUF. The v15 format cannot turn reasoning off, so with thinking off the model still writes a short thought. Tested with Gufo 0.43.0 on Linux x86-64/gfx1151.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "81bd084651d4e40ad5c118a64ea1452be5c20797",
+          "version": "0.3.0"
+        },
+        {
+          "api_version": ">= 0.3.76",
+          "digest": "sha256:93aa0139bc97e306a6687a3654d1ccbd41d465e7b810cebc34197259350ca22d",
+          "notes": "Adds image input with the checkpoint's vision encoder on the GPU (loaded by default; --no-vision leaves it out) and drafting with the checkpoint's multi-token prediction module (--speculative mtp, --mtp-drafts 1 to 7, default 3). Drafting keeps the output of decoding without drafts, greedy and sampled; greedy chat decodes at 31 to 36 instead of 22.8 tokens per second on Strix Halo. Not yet: batched decoding of several sessions, GGUF. The v15 format cannot turn reasoning off, so with thinking off the model still writes a short thought. Tested with Gufo 0.43.0 and 0.41.0 on Linux x86-64/gfx1151.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "cfaab0277f82c0a9c55157401c6d4f15544abe46",
+          "version": "0.2.0"
+        },
+        {
+          "api_version": ">= 0.3.76",
+          "digest": "sha256:446e8f4ced9dba54ba94d7295f34c3f83b58cb92ab481709d8e1cab2e3b87b7b",
+          "notes": "First release. Serves Mistral's checkpoint as published (gufo model install mistral-5-nano), text only: no MTP drafting, images, batched decoding of several sessions or GGUF yet. The v15 format cannot turn reasoning off, so with thinking off the model still writes a short thought. Tested with Gufo 0.43.0 and 0.41.0 on Linux x86-64/gfx1151.",
+          "platforms": [
+            "linux"
+          ],
+          "revision": "135595c7905c1d284b0addc93a204b43ec681471",
+          "version": "0.1.0"
+        }
+      ],
+      "source": "https://github.com/gufo-extensions/mistral5"
+    },
     "muse_glimmer": {
       "base_model": "Muse-Glimmer 30B",
       "description": "Meta Muse-Glimmer-30B text generation on AMD gfx1151 (HIP): unsloth's UD-Q4_K_XL and UD-Q6_K_XL GGUF files with the DFlash drafter for speculative decoding and the K-quant vision projector, the official BF16 weights with image input, and the Jacobian lens (eyes-ml) as a decision provider on the BF16 engine",
